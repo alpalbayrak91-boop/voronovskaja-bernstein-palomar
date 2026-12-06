@@ -1,0 +1,139 @@
+# yaml-language-server: schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Classical Voronovskaja Theorem for Bernstein Operators (alpha = 1)"
+  description: >-
+    Voronovskaja (1932) proved that for every function f that is C^2 on [0, 1]
+    and every x in [0, 1], the classical Bernstein polynomials B_n f(x)
+    satisfy lim_{n -> infty} n * (B_n f(x) - f(x)) = (1/2) * x * (1 - x) * f''(x).
+    This repository proves that theorem in Lean 4 with Mathlib in the exact
+    Bezier-Bernstein (alpha = 1) formulation
+    VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators of
+    google-deepmind/formal-conjectures.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["41A10", "41A36", "26A24"]
+
+sources:
+  - title: "Determination de la forme asymptotique d'approximation des fonctions par les polynomes de M. Bernstein"
+    authors:
+      - "Elena Voronovskaja"
+    id: "https://zbmath.org/?q=an:58.0273.02"
+    type: "paper"
+    location: "Dokl. Akad. Nauk SSSR (C. R. Acad. Sci. URSS) 1932, 79-85"
+    relationship: "independently-proves"
+    note: >-
+      Classical asymptotic theorem proved here via exact 0th through 4th
+      central moments of the Bernstein weights by induction on n, combined
+      with a two-sided quadratic Taylor remainder bound derived from
+      ContDiffOn R 2 f I via the Mean Value Theorem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Voronovskaja-type Formula for the Bezier Variant of the Bernstein Operators"
+    authors:
+      - "Ulrich Abel"
+    id: "https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2010/files_CTF-2010/Open_problems.pdf"
+    type: "paper"
+    location: "Constructive Theory of Functions, Sozopol 2010, Open Problems"
+    relationship: "background"
+    note: >-
+      Formulates the Bezier-Bernstein family B_{n,alpha} and notes the
+      classical alpha = 1 Voronovskaja theorem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af/FormalConjectures/Paper/VoronovskajaTypeFormula.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of bernsteinTail, bezierBernstein, and the
+      unproved target statement
+      VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators solved
+      in this repository.
+  - id: "https://github.com/KitaKen1/bezier-bernstein-voronovskaja-lean"
+    relationship: "independent"
+    note: >-
+      Independent Lean 4 formalization by Kenta Kitamura for the alpha != 1
+      Bezier-Bernstein case (voronovskaja_theorem.bezier_bernstein_operators).
+      Zero code was copied.
+
+status:
+  scope: >-
+    Proved: classical Voronovskaja theorem (alpha = 1) in the exact
+    formulation VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators
+    of google-deepmind/formal-conjectures (for every f : R -> R with
+    ContDiffOn R 2 f I and every x in [0, 1], n * (bezierBernstein n 1 f x - f x)
+    converges to (1/2) * x * (1 - x) * iteratedDerivWithin 2 f I x as n -> infty).
+    Not formalized here: the alpha != 1 Bezier-Bernstein case
+    (voronovskaja_theorem.bezier_bernstein_operators), which already has a
+    linked formal proof in upstream formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Bulut v15"
+      tool_setup: >-
+        AI coding agents wrote all Lean source and iterated against the Lean
+        v4.37.0-rc1 compiler, packaged the proof in Palomar v0.4 layout, and
+        verified it through lake comparator with Lean, con-ron, and NanoDa.
+        No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human asked the agents to work on formal proofs of solved
+        statements in formal-conjectures. The choice of this statement, the
+        proof, and the code are the agents'.
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was produced by AI agents and checked by Lean, con-ron, and
+    NanoDa. The human author directed the work and is responsible for this
+    repository, but has not independently reviewed the mathematics line by line.
+
+fidelity:
+  divergences: >-
+    Identical verbatim to VoronovskajaTypeFormula.bernsteinTail,
+    VoronovskajaTypeFormula.bezierBernstein, and
+    VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators in
+    google-deepmind/formal-conjectures (importing Mathlib directly in
+    Challenge.lean instead of FormalConjecturesUtil).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Statements were compared character-for-character with formal-conjectures
+    at commit d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af. lake comparator from
+    Lean v4.37.0-rc1 checks Solution against Challenge across Lean's default
+    kernel, con-ron, and NanoDa, and the theorem depends only on propext,
+    Classical.choice, and Quot.sound. No human mathematical line-by-line
+    review has been done.
+
+alignment:
+  namespace: "VoronovskajaTypeFormula"
+  statements:
+    - source: "Voronovskaja (1932), as stated in formal-conjectures"
+      lean: "VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Elena Voronovskaja; Ulrich Abel; google-deepmind/formal-conjectures
+  for the target statement.
