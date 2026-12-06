@@ -15,3 +15,5 @@ python3 scripts/check-lean-sources.py
 ruby scripts/validate-formalization.rb
 scripts/verify-comparator.sh
 ```
+
+Palomar submissions go through <https://submit.palomar-registry.org/>.
